@@ -4,7 +4,7 @@ spring:
   datasource:
     url: ${MYSQL_URL:jdbc:mysql://localhost:3306/stock_helper?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}
     username: ${MYSQL_USER:root}
-    password: ${MYSQL_PASSWORD:root}
+    password: ${MYSQL_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -17,6 +17,9 @@ spring:
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
+  ai:
+    dashscope:
+      api-key: sk-2fb8f81e3bb4446b8919c3982ce3d8c4
 
 server:
   port: 8080
@@ -25,10 +28,8 @@ logging:
   level:
     com.das.stockhelper: DEBUG
 
+
 # LLM 配置
 llm:
-  provider: ${LLM_PROVIDER:claude}
-  claude:
-    api-key: ${CLAUDE_API_KEY:}
-    model: ${CLAUDE_MODEL:claude-sonnet-4-20250514}
-    base-url: ${CLAUDE_BASE_URL:https://api.anthropic.com}
+  provider: ${LLM_PROVIDER:dashScope}
+

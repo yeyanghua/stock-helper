@@ -31,9 +31,13 @@ public class StockAnalysisService {
     private final LlmClient llmClient;
     private final PromptManager promptManager;
     private final ObjectMapper objectMapper;
+    private final DataCollectionService dataCollectionService;
 
     @Transactional
     public AnalysisResult analyzeStock(String stockCode) {
+        // 先采集数据（如果没有的话），TODO 后续替换为真实 mootdx 数据源
+        dataCollectionService.collectStockData(stockCode);
+
         MarketData marketData = quoteSource.fetch(stockCode);
         List<AnalysisResultVO> results = analysisEngine.analyze(stockCode, marketData);
         int totalScore = analysisEngine.calculateTotalScore(stockCode, marketData);
