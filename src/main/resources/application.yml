@@ -24,3 +24,11 @@ server:
 logging:
   level:
     com.das.stockhelper: DEBUG
+
+# LLM 配置
+llm:
+  provider: ${LLM_PROVIDER:claude}
+  claude:
+    api-key: ${CLAUDE_API_KEY:}
+    model: ${CLAUDE_MODEL:claude-sonnet-4-20250514}
+    base-url: ${CLAUDE_BASE_URL:https://api.anthropic.com}
